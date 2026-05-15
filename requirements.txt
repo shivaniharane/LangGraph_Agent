@@ -1,0 +1,106 @@
+# ============================================================
+# LangGraph Agent — Requirements
+# ============================================================
+# Install all dependencies with:
+#   pip install -r requirements.txt
+#
+# For Google Colab, run in a notebook cell:
+#   !pip install -r requirements.txt
+#
+# Python version required: >= 3.10
+# Verify with: python --version
+# ============================================================
+
+# --------------------------
+# Core: LangGraph Framework
+# --------------------------
+langgraph>=0.2.0              # Graph-based stateful agent orchestration
+langgraph-checkpoint>=1.0.0   # Checkpointing base (MemorySaver is included)
+
+# --------------------------
+# LLM Provider: OpenAI
+# --------------------------
+openai>=1.30.0                # OpenAI Python SDK
+langchain-openai>=0.1.0       # LangChain's ChatOpenAI integration (gpt-4o-mini etc.)
+
+# --------------------------
+# LangChain Core & Community
+# --------------------------
+langchain>=0.2.0              # Core LangChain library (PromptTemplate, chains)
+langchain-core>=0.2.0         # Core abstractions used by LangGraph internally
+langchain-community>=0.2.0    # Community tools including TavilySearchResults
+
+# --------------------------
+# Web Search Tool: Tavily
+# --------------------------
+tavily-python>=0.3.0          # Tavily search API client
+                              # Get free API key at: https://tavily.com/
+                              # Free tier: 1,000 searches/month
+
+# --------------------------
+# Type Hints Support
+# --------------------------
+typing-extensions>=4.0.0      # Provides TypedDict, Annotated for Python 3.10+
+
+# --------------------------
+# Local Environment Support
+# --------------------------
+python-dotenv>=1.0.0          # Load API keys from .env file (local development)
+
+# --------------------------
+# Notebook & Visualization
+# --------------------------
+ipython>=8.0.0                # IPython display utilities (used to render graph diagrams)
+
+# ============================================================
+# Optional: Production Memory Backends
+# ============================================================
+# Uncomment when moving from development to production.
+# Replace MemorySaver (in-RAM) with a persistent database.
+
+# langgraph-checkpoint-sqlite>=1.0.0    # SQLite backend (single-server production)
+# langgraph-checkpoint-postgres>=1.0.0  # PostgreSQL backend (multi-server production)
+# psycopg2-binary>=2.9.0                # PostgreSQL driver (required for postgres saver)
+
+# ============================================================
+# Optional: Alternative LLM Providers
+# ============================================================
+# Uncomment to use providers other than OpenAI.
+
+# anthropic>=0.25.0           # Anthropic Claude (claude-3-haiku, claude-3-sonnet)
+# groq>=0.5.0                 # Groq API (llama3, mixtral — very fast, generous free tier)
+
+# ============================================================
+# Optional: Alternative Search Tools
+# ============================================================
+# Use as free alternatives or supplements to Tavily.
+
+# duckduckgo-search>=5.0.0    # DuckDuckGo search (completely free, no API key needed)
+                              # Usage: from langchain_community.tools import DuckDuckGoSearchRun
+
+# google-search-results>=2.4.2 # SerperDev search (2,500 free searches/month)
+                              # Get key at: https://serper.dev
+
+# ============================================================
+# Optional: UI Frameworks (for building a chat interface)
+# ============================================================
+
+# gradio>=4.0.0               # Quick chat UI — easiest to set up with LangGraph
+# streamlit>=1.30.0           # Web app framework for a more customizable UI
+
+# ============================================================
+# Notes
+# ============================================================
+# 1. langgraph-checkpoint-sqlite and langgraph-checkpoint-postgres
+#    are NOT included by default — they have additional system
+#    dependencies (SQLite, PostgreSQL) that may not be available
+#    in all environments including Google Colab.
+#
+# 2. The Tavily free tier allows 1,000 searches/month. For higher
+#    usage, consider upgrading at https://tavily.com/ or switching
+#    to DuckDuckGoSearchRun which has no hard limits.
+#
+# 3. For Google Colab, the standard !pip install command works.
+#    You do NOT need to install python-dotenv in Colab —
+#    use the Colab Secrets panel instead.
+# ============================================================
